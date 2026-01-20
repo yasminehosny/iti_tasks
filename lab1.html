@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1.1
+        let msg=prompt("enter your message");
+        for(let i=1;i<=6;i++){
+            document.write(`<h${i}>${msg} ${i}</h${i}>`);
+        }
+        // //1.2
+        let sum=0;
+        let n;
+        while(sum<100){
+            n=parseInt(prompt("enter a number"));
+            if(isNaN(n)){
+                alert("Please enter a valid number");
+                continue; 
+            }
+            if(n==0){
+                break;
+            }
+           sum+=n;
+        }
+        console.log("sum= ",sum);
+        //  //1.3
+         function check(x,y,z){
+            if (x % y === 0 && x % z === 0) {
+                console.log(`${x} is divisible by both ${y} and ${z}.`);
+            } 
+            else if (x % y === 0) {
+                console.log(`${x} is divisible by ${y} only.`);
+            } 
+            else if (x % z === 0) {
+                console.log(`${x} is divisible by ${z} only.`);
+            } 
+            else {
+                console.log(`${x} is not divisible by ${y} or ${z}.`);
+            }
+         }
+         check(10,2,5);
+        //1.4
+         
+          function rangeDisplay(x,y, z){
+            let sum=0;
+           if (typeof x !== 'number' || typeof y !== 'number') {
+                console.log("x,y must be number");
+                return;
+            }
+            if (z != "no" && z != "even" && z != "odd") {
+                console.log("z must be no or even or odd");
+                return;
+            }
+
+           let step =(x<y)? 1 : -1;
+            if(z=="odd"){
+                 for(let i=x;step>0?i<=y:i>=y;i+=step){
+                    if(i%2!=0){
+                        console.log(i);
+                        sum+=i;
+                    }
+                }
+            }
+            else if(z=="even"){
+                  for(let i=x;step>0?i<=y:i>=y;i+=step){
+                    if(i%2==0){
+                        console.log(i);
+                        sum+=i;
+                    }
+                }
+            }
+            else if(z=="no"){
+                  for(let i=x;step>0?i<=y:i>=y;i+=step){
+                    console.log(i);
+                    sum+=i;
+                }
+            }
+            console.log("sum = ",sum);
+        }
+       
+        let x=parseInt(prompt("enter x"));
+        let y=parseInt(prompt("enter y"));
+        let z=prompt("enter z");
+        rangeDisplay(x,y,z);
+        
+
+
+    </script>
+</body>
+</html>
